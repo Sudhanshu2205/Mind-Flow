@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg-base: #07101d;
+  --bg-surface: rgba(13, 20, 35, 0.85);
+  --bg-elevated: rgba(22, 33, 55, 0.9);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(99, 179, 237, 0.3);
+
+  --text-primary: #e2eaf6;
+  --text-secondary: #8899bb;
+  --text-muted: #4a5878;
+
+  --accent-blue: #3b82f6;
+  --accent-blue-light: #60a5fa;
+  --accent-teal: #14b8a6;
+  --accent-amber: #f59e0b;
+  --accent-purple: #a855f7;
+  --accent-green: #22c55e;
+  --accent-rose: #f43f5e;
+
+  /* Type badge colors */
+  --type-question: #3b82f6;
+  --type-talking-point: #22c55e;
+  --type-fact-check: #f59e0b;
+  --type-clarification: #a855f7;
+  --type-answer: #14b8a6;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(20, 184, 166, 0.06) 0%, transparent 50%);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Selection ──────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-fade-slide-in {
+  animation: fade-slide-in 0.4s ease forwards;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Mic pulse animation ────────────────────────────────────────────────────── */
+.mic-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-rose);
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ── Glass panels ───────────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+/* ── Suggestion card type colors ───────────────────────────────────────────── */
+.type-badge-question    { color: var(--type-question);      background: rgba(59,130,246,0.12);  border-color: rgba(59,130,246,0.25); }
+.type-badge-talking_point { color: var(--type-talking-point); background: rgba(34,197,94,0.12);  border-color: rgba(34,197,94,0.25); }
+.type-badge-fact_check  { color: var(--type-fact-check);    background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.25); }
+.type-badge-clarification { color: var(--type-clarification); background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.25); }
+.type-badge-answer      { color: var(--type-answer);        background: rgba(20,184,166,0.12); border-color: rgba(20,184,166,0.25); }
+
+/* ── Input / Textarea ───────────────────────────────────────────────────────── */
+input, textarea, select {
+  font: inherit;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ── Range slider (Settings context sliders) ────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  cursor: pointer;
+  border: none;
+}
+
+/* ── Fade-in for first-load banner ──────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease forwards;
+}
+
